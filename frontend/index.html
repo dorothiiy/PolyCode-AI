@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt2Code - AI Coding Solution Generator</title>
+    
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Devicon for brand programming language icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    
+    <!-- Custom CSS styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark"> <!-- Defaulting to dark theme -->
+    
+    <!-- Floating Background Effects -->
+    <div class="glow-bg">
+        <div class="glow-sphere glow-1"></div>
+        <div class="glow-sphere glow-2"></div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- App Container -->
+    <div class="app-layout">
+        
+        <!-- Sticky Top Navbar -->
+        <nav class="top-navbar">
+            <div class="nav-left">
+                <div class="nav-logo">
+                    <i data-lucide="terminal" class="logo-icon"></i>
+                </div>
+                <div class="nav-branding">
+                    <span class="logo-text">Prompt2Code</span>
+                    <span class="logo-version">v1.1</span>
+                </div>
+            </div>
+            
+            <div class="nav-center">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#" class="nav-link">Features</a>
+                <a href="#" class="nav-link">About</a>
+                <a href="#" class="nav-link">Docs</a>
+            </div>
+            
+            <div class="nav-right">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle-btn" class="nav-action-btn theme-toggle" aria-label="Toggle theme">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                </button>
+                
+                <!-- GitHub Link -->
+                <a href="https://github.com" target="_blank" class="github-btn">
+                    <i data-lucide="github"></i>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Body Workspace -->
+        <div class="workspace-container">
+            
+            <!-- Left Sidebar Inputs -->
+            <aside class="sidebar-inputs">
+                <div class="sidebar-header">
+                    <h2>Prompt2Code</h2>
+                    <p class="sidebar-subtitle">LLM-powered coding assistant</p>
+                </div>
+                
+                <hr class="separator">
+
+                <div class="input-form">
+                    <!-- Textarea Problem Description -->
+                    <div class="input-group">
+                        <div class="input-header">
+                            <label for="question-input" class="input-label">
+                                <i data-lucide="file-text" class="input-icon"></i>
+                                Problem Description
+                            </label>
+                            <span id="char-count" class="char-counter">0 / 5000</span>
+                        </div>
+                        <textarea 
+                            id="question-input" 
+                            placeholder="Build a simple calculator that supports addition, subtraction, multiplication and division..." 
+                            maxlength="5000"
+                        ></textarea>
+                        <span class="textarea-tip">Be specific for better results</span>
+                    </div>
+
+                    <!-- Languages Section -->
+                    <div class="input-group">
+                        <label class="input-label">
+                            <i data-lucide="code-2" class="input-icon"></i>
+                            Programming Language
+                        </label>
+                        
+                        <!-- Main Languages Grid -->
+                        <div class="languages-grid main-languages">
+                            <button class="lang-btn active" data-lang="python">
+                                <i class="devicon-python-plain"></i>
+                                <span>Python</span>
+                            </button>
+                            <button class="lang-btn" data-lang="javascript">
+                                <i class="devicon-javascript-plain"></i>
+                                <span>JavaScript</span>
+                            </button>
+                            <button class="lang-btn" data-lang="java">
+                                <i class="devicon-java-plain"></i>
+                                <span>Java</span>
+                            </button>
+                            <button class="lang-btn" data-lang="cpp">
+                                <i class="devicon-cplusplus-plain"></i>
+                                <span>C++</span>
+                            </button>
+                            <button class="lang-btn" data-lang="typescript">
+                                <i class="devicon-typescript-plain"></i>
+                                <span>TypeScript</span>
+                            </button>
+                            <button class="lang-btn" data-lang="go">
+                                <i class="devicon-go-original-wordmark"></i>
+                                <span>Go</span>
+                            </button>
+                            <button class="lang-btn" data-lang="rust">
+                                <i class="devicon-rust-original"></i>
+                                <span>Rust</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Expandable More Languages Section -->
+                        <div class="expandable-panel">
+                            <button id="toggle-more-langs" class="expandable-trigger">
+                                <span>More Languages</span>
+                                <i data-lucide="chevron-down" class="chevron-icon"></i>
+                            </button>
+                            
+                            <div id="more-langs-grid" class="languages-grid hidden-panel">
+                                <button class="lang-btn" data-lang="flutter">
+                                    <i class="devicon-flutter-plain"></i>
+                                    <span>Flutter</span>
+                                </button>
+                                <button class="lang-btn" data-lang="dart">
+                                    <i class="devicon-dart-plain"></i>
+                                    <span>Dart</span>
+                                </button>
+                                <button class="lang-btn" data-lang="html">
+                                    <i class="devicon-html5-plain"></i>
+                                    <span>HTML</span>
+                                </button>
+                                <button class="lang-btn" data-lang="css">
+                                    <i class="devicon-css3-plain"></i>
+                                    <span>CSS</span>
+                                </button>
+                                <button class="lang-btn" data-lang="tailwind">
+                                    <i class="devicon-tailwindcss-original"></i>
+                                    <span>Tailwind CSS</span>
+                                </button>
+                                <button class="lang-btn" data-lang="kotlin">
+                                    <i class="devicon-kotlin-plain"></i>
+                                    <span>Kotlin</span>
+                                </button>
+                                <button class="lang-btn" data-lang="swift">
+                                    <i class="devicon-swift-plain"></i>
+                                    <span>Swift</span>
+                                </button>
+                                <button class="lang-btn" data-lang="php">
+                                    <i class="devicon-php-plain"></i>
+                                    <span>PHP</span>
+                                </button>
+                                <button class="lang-btn" data-lang="csharp">
+                                    <i class="devicon-csharp-plain"></i>
+                                    <span>C#</span>
+                                </button>
+                                <button class="lang-btn" data-lang="ruby">
+                                    <i class="devicon-ruby-plain"></i>
+                                    <span>Ruby</span>
+                                </button>
+                                <button class="lang-btn" data-lang="sql">
+                                    <i class="devicon-sqlite-plain"></i>
+                                    <span>SQL</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Buttons -->
+                    <div class="sidebar-actions">
+                        <button id="generate-btn" class="btn-primary">
+                            <i data-lucide="sparkles" class="btn-icon"></i>
+                            <span>Generate Solution</span>
+                            <span class="shortcut-badge">Ctrl ↵</span>
+                        </button>
+                        
+                        <button id="clear-btn" class="btn-secondary">
+                            <i data-lucide="trash-2" class="btn-icon"></i>
+                            <span>Clear</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- Right Output Display Area -->
+            <main class="output-display">
+                
+                <!-- Status Top Card (For success, loading, error notifications) -->
+                <div id="status-card" class="status-card empty-state">
+                    <div class="status-content">
+                        <div class="status-icon-glow"></div>
+                        <i data-lucide="code-2" class="status-icon"></i>
+                        <span id="status-text">Ready to generate solution...</span>
+                    </div>
+                    <div class="status-actions hidden">
+                        <button id="header-copy-btn" class="status-action-btn" title="Copy output">
+                            <i data-lucide="copy" class="btn-icon"></i>
+                            <span>Copy All</span>
+                        </button>
+                        <button id="header-download-btn" class="status-action-btn" title="Download source">
+                            <i data-lucide="download" class="btn-icon"></i>
+                            <span>Download</span>
+                        </button>
+                        <button id="header-share-btn" class="status-action-btn" title="Share result">
+                            <i data-lucide="share-2" class="btn-icon"></i>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabs Panel -->
+                <div class="tabs-container">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="explanation">
+                            <i data-lucide="book-open"></i>
+                            <span>Explanation</span>
+                        </button>
+                        <button class="tab-btn" data-tab="complexity">
+                            <i data-lucide="trending-up"></i>
+                            <span>Complexity</span>
+                        </button>
+                        <button class="tab-btn" data-tab="code">
+                            <i data-lucide="terminal"></i>
+                            <span>Code</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Tabs Viewport Content -->
+                    <div class="tab-content-panel">
+                        
+                        <!-- 1. Explanation Tab -->
+                        <div id="tab-explanation" class="tab-pane active">
+                            <div class="pane-content-wrapper">
+                                <div class="glass-card fade-in">
+                                    <div class="card-glow"></div>
+                                    <div id="explanation-text-placeholder" class="skeleton-container hidden">
+                                        <div class="skeleton-line line-header"></div>
+                                        <div class="skeleton-line"></div>
+                                        <div class="skeleton-line"></div>
+                                        <div class="skeleton-line line-short"></div>
+                                    </div>
+                                    <div id="explanation-output" class="rendered-markdown">
+                                        <div class="empty-placeholder-view">
+                                            <i data-lucide="inbox" class="placeholder-icon"></i>
+                                            <p>No explanation generated yet. Describe a coding problem and generate a solution to view details here.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Complexity Tab -->
+                        <div id="tab-complexity" class="tab-pane">
+                            <div class="pane-content-wrapper">
+                                <div class="complexity-cards-grid">
+                                    
+                                    <!-- Time Complexity Card -->
+                                    <div class="complexity-card time-card">
+                                        <div class="card-header">
+                                            <div class="header-left">
+                                                <i data-lucide="clock" class="card-icon"></i>
+                                                <h3>Time Complexity</h3>
+                                            </div>
+                                            <span id="time-badge" class="complexity-badge default">O(...)</span>
+                                        </div>
+                                        <div id="time-skeleton" class="skeleton-container hidden">
+                                            <div class="skeleton-line"></div>
+                                            <div class="skeleton-line line-short"></div>
+                                        </div>
+                                        <p id="time-description" class="complexity-details">
+                                            Run an analysis to determine the asymptotic time complexity.
+                                        </p>
+                                    </div>
+                                    
+                                    <!-- Space Complexity Card -->
+                                    <div class="complexity-card space-card">
+                                        <div class="card-header">
+                                            <div class="header-left">
+                                                <i data-lucide="database" class="card-icon"></i>
+                                                <h3>Space Complexity</h3>
+                                            </div>
+                                            <span id="space-badge" class="complexity-badge default">O(...)</span>
+                                        </div>
+                                        <div id="space-skeleton" class="skeleton-container hidden">
+                                            <div class="skeleton-line"></div>
+                                            <div class="skeleton-line line-short"></div>
+                                        </div>
+                                        <p id="space-description" class="complexity-details">
+                                            Run an analysis to determine the auxiliary space complexity.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Code Tab (Monaco Editor Integration) -->
+                        <div id="tab-code" class="tab-pane">
+                            <div class="monaco-pane-wrapper">
+                                <!-- Monaco Editor Header Toolbar -->
+                                <div class="editor-toolbar">
+                                    <div class="toolbar-left">
+                                        <div class="window-controls">
+                                            <span class="dot red"></span>
+                                            <span class="dot yellow"></span>
+                                            <span class="dot green"></span>
+                                        </div>
+                                        <span id="editor-lang-indicator" class="editor-filename">solution.py</span>
+                                    </div>
+                                    <div class="toolbar-right">
+                                        <button id="editor-copy-btn" class="toolbar-btn" title="Copy code">
+                                            <i data-lucide="copy" class="btn-icon"></i>
+                                            <span>Copy Code</span>
+                                        </button>
+                                        <button id="editor-fullscreen-btn" class="toolbar-btn" title="Toggle Fullscreen">
+                                            <i data-lucide="maximize-2" class="btn-icon"></i>
+                                        </button>
+                                        <button id="editor-download-btn" class="toolbar-btn" title="Download solution file">
+                                            <i data-lucide="download" class="btn-icon"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Monaco Editor Container -->
+                                <div class="monaco-editor-frame">
+                                    <div id="monaco-loading-placeholder" class="skeleton-container hidden">
+                                        <div class="skeleton-line"></div>
+                                        <div class="skeleton-line"></div>
+                                        <div class="skeleton-line"></div>
+                                        <div class="skeleton-line"></div>
+                                        <div class="skeleton-line"></div>
+                                    </div>
+                                    <div id="monaco-code-container"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- Subtle Footer -->
+        <footer class="app-bottom-bar">
+            <span class="footer-credit">⚡ Powered by Python, FastAPI &amp; Gemini AI</span>
+        </footer>
+    </div>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Monaco Editor Loader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+    
+    <!-- Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>
