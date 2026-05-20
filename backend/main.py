@@ -55,7 +55,8 @@ def create_app() -> FastAPI:
 
     app = FastAPI(
         title=settings.app_name,
-        version="1.0.0",
+        description="AI-powered coding solution generator using Google Gemini. Supports 18 languages.",
+        version="1.1.0",
         lifespan=lifespan,
         docs_url="/docs",
         redoc_url="/redoc",
@@ -72,8 +73,20 @@ def create_app() -> FastAPI:
 
     app.include_router(generate_router)
 
+    @app.get("/", tags=["root"])
+    async def root() -> Dict[str, str]:
+        """Root endpoint — confirms the API is live."""
+        return {
+            "message": "Backend Running Successfully",
+            "service": settings.app_name,
+            "version": "1.1.0",
+            "docs": "/docs",
+            "health": "/health",
+        }
+
     @app.get("/health", tags=["health"])
     async def health_check() -> Dict[str, str]:
+        """Lightweight liveness probe for load balancers and Render health checks."""
         return {"status": "ok"}
 
     @app.exception_handler(RequestValidationError)
